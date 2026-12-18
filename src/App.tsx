@@ -10,6 +10,7 @@ import { AdminLoginView } from './components/AdminLoginView';
 import { AdminDashboard } from './components/AdminDashboard';
 import { Tracker } from './components/Tracker';
 import { PosPromoPopup } from './components/PosPromoPopup';
+import { MotionController } from './components/MotionController';
 
 function Router() {
   const { currentAdmin, loading } = useSite();
@@ -123,8 +124,11 @@ function Router() {
   return (
     <>
       <Tracker currentPath={currentPath} />
+      {!isAdminRoute && <MotionController currentPath={currentPath} />}
       {!isAdminRoute && <PosPromoPopup />}
-      {view}
+      <div key={currentPath} className={isAdminRoute ? undefined : 'pure-page-enter'}>
+        {view}
+      </div>
     </>
   );
 }

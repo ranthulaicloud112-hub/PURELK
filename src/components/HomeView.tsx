@@ -57,17 +57,27 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
 
       {/* Hero Section */}
       <section className="hero shell" id="top">
-        <div className="eyebrow">
+        <div className="eyebrow pure-hero-rise" style={{ '--pure-delay': '40ms' } as React.CSSProperties}>
           <i /> {settings.eyebrow}
         </div>
         <h1>
-          {settings.heroLine1}
-          <br />
-          <em>{settings.heroAccent}</em>
-          <br />
-          {settings.heroLine3}
+          <span className="pure-line-mask">
+            <span className="pure-line-inner" style={{ '--pure-delay': '100ms' } as React.CSSProperties}>
+              {settings.heroLine1}
+            </span>
+          </span>
+          <span className="pure-line-mask">
+            <span className="pure-line-inner" style={{ '--pure-delay': '210ms' } as React.CSSProperties}>
+              <em>{settings.heroAccent}</em>
+            </span>
+          </span>
+          <span className="pure-line-mask">
+            <span className="pure-line-inner" style={{ '--pure-delay': '320ms' } as React.CSSProperties}>
+              {settings.heroLine3}
+            </span>
+          </span>
         </h1>
-        <div className="hero-bottom">
+        <div className="hero-bottom pure-hero-rise" style={{ '--pure-delay': '440ms' } as React.CSSProperties}>
           <p>{settings.heroDescription}</p>
           <a
             className="circle-link cursor-pointer"
