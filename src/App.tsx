@@ -9,6 +9,7 @@ import { ProjectDetailView } from './components/ProjectDetailView';
 import { AdminLoginView } from './components/AdminLoginView';
 import { AdminDashboard } from './components/AdminDashboard';
 import { Tracker } from './components/Tracker';
+import { PosPromoPopup } from './components/PosPromoPopup';
 
 function Router() {
   const { currentAdmin, loading } = useSite();
@@ -117,9 +118,12 @@ function Router() {
     }
   }
 
+  const isAdminRoute = currentPath === '/admin' || currentPath.startsWith('/admin/');
+
   return (
     <>
       <Tracker currentPath={currentPath} />
+      {!isAdminRoute && <PosPromoPopup />}
       {view}
     </>
   );

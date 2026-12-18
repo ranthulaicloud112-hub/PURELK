@@ -1,5 +1,6 @@
 import React from 'react';
 import { useSite } from '../context/SiteContext';
+import { PURELK_POS_URL } from './PosPromoPopup';
 
 interface NavigationProps {
   onNavigate: (path: string) => void;
@@ -68,6 +69,14 @@ export const Navigation: React.FC<NavigationProps> = ({ onNavigate }) => {
           }}
         >
           {settings.navLabel4 || 'Insights'}
+        </a>
+        <a
+          href={PURELK_POS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="nav-pos-link"
+        >
+          POS <span aria-hidden="true">↗</span>
         </a>
       </div>
 

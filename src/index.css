@@ -21,3 +21,283 @@
 @media(max-width:800px){.service-list>a{grid-template-columns:45px 1fr 22px;gap:10px}.service-list>a p{grid-column:2/4}.service-list>a h3{font-size:23px}.capability-grid{grid-template-columns:1fr}.capability-image{height:320px}.service-intro,.service-block{grid-template-columns:1fr}.process-grid{grid-template-columns:1fr 1fr}.service-detail-hero>div{flex-direction:column;gap:18px}.service-block h2,.process-section h2{font-size:42px}}
 
 .logo{display:inline-flex;align-items:center;width:142px;height:46px;flex:0 0 auto}.logo img{display:block;width:100%;height:auto;object-fit:contain}.admin-logo{display:flex;width:170px;height:58px;align-items:center;background:#f3f0e9;border-radius:5px;padding:8px 10px}.admin-logo img{display:block;width:100%;height:auto;object-fit:contain}footer .logo{width:155px}@media(max-width:800px){.logo{width:118px;height:40px}.admin-logo{width:150px;height:52px}footer .logo{width:135px}}
+
+
+/* Purelk POS navbar link */
+.nav-pos-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--ink);
+  transition: color 0.18s ease;
+}
+.nav-pos-link span {
+  color: var(--red);
+  font-size: 11px;
+  transition: transform 0.18s ease;
+}
+.nav-pos-link:hover {
+  color: var(--red);
+}
+.nav-pos-link:hover span {
+  transform: translate(2px, -2px);
+}
+
+/* Purelk POS promotional popup (appears on every fresh visit) */
+@keyframes posBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes posCardIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pos-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(17, 17, 17, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: posBackdropIn 0.3s ease both;
+}
+
+.pos-popup-card {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--paper, #f3f0e9);
+  color: var(--ink, #111);
+  border: 1px solid #d5cfc3;
+  border-radius: 22px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  animation: posCardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pos-popup-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(17, 17, 17, 0.8);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.pos-popup-close:hover {
+  background: var(--red, #ff2a1b);
+  border-color: var(--red, #ff2a1b);
+  transform: rotate(90deg);
+}
+
+.pos-popup-copy {
+  padding: 40px 36px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pos-popup-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--ink, #111);
+  margin-bottom: 18px;
+}
+.pos-popup-eyebrow i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--red, #ff2a1b);
+  display: inline-block;
+}
+
+.pos-popup-copy h2 {
+  margin: 0 0 14px;
+  font-size: clamp(32px, 3.8vw, 46px);
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+  font-weight: 950;
+  color: var(--ink, #111);
+}
+.pos-popup-copy h2 em {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--red, #ff2a1b);
+  letter-spacing: -0.02em;
+}
+
+.pos-popup-desc {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.pos-popup-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 24px;
+}
+.pos-popup-tags span {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #aaa;
+  color: var(--ink, #111);
+}
+
+.pos-popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pos-popup-btn-primary,
+.pos-popup-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.pos-popup-btn-primary {
+  background: var(--ink, #111);
+  color: #ffffff;
+  border: 1px solid var(--ink, #111);
+}
+.pos-popup-btn-primary span {
+  color: var(--red, #ff2a1b);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+.pos-popup-btn-primary:hover {
+  background: var(--red, #ff2a1b);
+  border-color: var(--red, #ff2a1b);
+}
+.pos-popup-btn-primary:hover span {
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+.pos-popup-btn-secondary {
+  background: transparent;
+  color: var(--ink, #111);
+  border: 1px solid #999;
+}
+.pos-popup-btn-secondary:hover {
+  border-color: var(--ink, #111);
+  background: rgba(17, 17, 17, 0.06);
+}
+
+.pos-popup-dismiss {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #777;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pos-popup-dismiss:hover {
+  color: var(--ink, #111);
+}
+
+.pos-popup-media {
+  position: relative;
+  background: #111111;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.pos-popup-badge {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  background: var(--red, #ff2a1b);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.pos-popup-frame {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #333;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  transition: transform 0.25s ease;
+}
+.pos-popup-frame:hover {
+  transform: scale(1.02);
+}
+.pos-popup-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 800px) {
+  .pos-popup-card {
+    grid-template-columns: 1fr;
+    border-radius: 18px;
+  }
+  .pos-popup-media {
+    order: -1;
+    padding: 24px 18px 20px;
+  }
+  .pos-popup-copy {
+    padding: 24px 20px 22px;
+  }
+  .pos-popup-actions {
+    flex-direction: column;
+  }
+  .pos-popup-btn-primary,
+  .pos-popup-btn-secondary {
+    width: 100%;
+  }
+  .pos-popup-close {
+    top: 12px;
+    right: 12px;
+  }
+}
