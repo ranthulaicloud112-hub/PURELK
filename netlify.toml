@@ -3,6 +3,32 @@
   publish = "dist"
 
 [[redirects]]
+  from = "/pos"
+  to = "/pos/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pos/"
+  to = "/pos/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/pos/demo"
+  to = "/pos/demo.html"
+  status = 200
+
+[[redirects]]
+  from = "/pos/*"
+  to = "/pos/:splat"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+[[headers]]
+  for = "/pos/pos-app/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"

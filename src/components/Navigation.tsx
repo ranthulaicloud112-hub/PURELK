@@ -72,11 +72,9 @@ export const Navigation: React.FC<NavigationProps> = ({ onNavigate }) => {
         </a>
         <a
           href={PURELK_POS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
           className="nav-pos-link"
         >
-          POS <span aria-hidden="true">↗</span>
+          POS
         </a>
       </div>
 

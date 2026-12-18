@@ -1,9 +1,44 @@
 {
   "framework": "vite",
+  "redirects": [
+    {
+      "source": "/pos",
+      "destination": "/pos/",
+      "permanent": true
+    },
+    {
+      "source": "/pos/pos-app",
+      "destination": "/pos/pos-app/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/pos/",
+      "destination": "/pos/index.html"
+    },
+    {
+      "source": "/pos/demo",
+      "destination": "/pos/demo.html"
+    },
+    {
+      "source": "/pos/pos-app/",
+      "destination": "/pos/pos-app/index.html"
+    },
+    {
+      "source": "/((?!pos/).*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/pos/pos-app/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
     }
   ]
 }

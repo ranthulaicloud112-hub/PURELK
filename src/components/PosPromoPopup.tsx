@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX, X } from 'lucide-react';
 
-// Update these URLs once Purelk POS moves to a custom domain (e.g. https://pos.purelk.com/)
-export const PURELK_POS_URL = 'https://purelk-pos-preview.pages.dev/';
-export const PURELK_POS_DEMO_URL = 'https://purelk-pos-preview.pages.dev/demo';
+// Hosted inside the same site under /pos/ (served from public/pos/)
+export const PURELK_POS_URL = '/pos/';
+export const PURELK_POS_DEMO_URL = '/pos/demo.html';
 export const PURELK_TIKTOK_VIDEO_URL = 'https://www.tiktok.com/@pure.lk/video/7718771773302426901';
 const PURELK_PROMO_VIDEO_SRC = '/purelk-pos-promo.mp4';
 
@@ -84,17 +84,13 @@ export const PosPromoPopup: React.FC = () => {
           <div className="pos-popup-actions">
             <a
               href={PURELK_POS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               className="pos-popup-btn-primary"
               onClick={() => setOpen(false)}
             >
-              Explore Purelk POS <span>↗</span>
+              Explore Purelk POS <span>→</span>
             </a>
             <a
               href={PURELK_POS_DEMO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               className="pos-popup-btn-secondary"
               onClick={() => setOpen(false)}
             >

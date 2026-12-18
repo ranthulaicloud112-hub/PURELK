@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Purelk POS — Simple, Offline-First POS System for Modern Shops</title>
+    <meta
+      name="description"
+      content="Fast, offline-first POS system for Sri Lankan retail shops. Barcode billing, 58mm/80mm silent thermal printing, shift & cash control, stock tracking, and 11 manager modules. Try the live demo online."
+    />
+    <meta name="theme-color" content="#ff2a1b" />
+    <link rel="icon" type="image/png" href="./assets/purelk-favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function () {
+        document.documentElement.classList.add('has-js');
+        var saved = localStorage.getItem('purelk-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Sticky Navigation -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand" aria-label="PURE.LK POS Home">
+          <img class="brand-logo logo-dark" src="./assets/purelk-wordmark-dark.png" alt="PURE.LK" height="28" />
+          <img class="brand-logo logo-light" src="./assets/purelk-wordmark-light.png" alt="PURE.LK" height="28" />
+          <span class="brand-pos-tag">POS</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <a href="#screens">Screens</a>
+          <a href="#industries">Industries</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Toggle dark mode"
+            title="Switch light / dark theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <a
+            href="/#contact"
+            class="btn btn-outline btn-sm hide-mobile"
+          >
+            Contact Us ↗
+          </a>
+          <a href="./demo.html" class="btn btn-primary btn-sm hide-xs">Try Live Demo</a>
+          <button
+            type="button"
+            class="icon-btn menu-btn"
+            id="menu-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <div class="container mobile-menu-inner">
+          <a href="#features">Features</a>
+          <a href="#screens">Screens</a>
+          <a href="#industries">Industries</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Download v0.1.0</a>
+          <a href="/#contact">Contact Us ↗</a>
+          <div class="mobile-menu-cta">
+            <a href="./demo.html" class="btn btn-primary btn-block">Try Live Demo →</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow hero-rise" style="--delay: 60ms">
+              <span class="eyebrow-dot"></span>
+              Offline-First POS · Windows &amp; Web
+            </div>
+            <h1>
+              <span class="line-mask"><span class="line-inner" style="--delay: 140ms">Simple, fast billing</span></span>
+              <span class="line-mask"><span class="line-inner" style="--delay: 240ms">built for <span class="accent-text">everyday shops</span></span></span>
+            </h1>
+            <p class="hero-sub hero-rise" style="--delay: 360ms">
+              Purelk POS keeps your counter moving with barcode scanning, silent 58mm &amp; 80mm thermal printing, shift cash control, and full stock management — even when the internet goes down.
+            </p>
+            <div class="hero-actions hero-rise" style="--delay: 460ms">
+              <a href="./demo.html" class="btn btn-primary btn-lg">
+                Try Online Demo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-outline btn-lg">Download for Windows</a>
+            </div>
+            <ul class="hero-checks hero-rise" style="--delay: 540ms">
+              <li>Works 100% offline</li>
+              <li>58mm &amp; 80mm thermal printers</li>
+              <li>LKR &amp; USD ready</li>
+              <li>Role &amp; PIN security</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual hero-scale-in" style="--delay: 260ms">
+            <a href="./demo.html" class="mockup-frame" aria-label="Launch Purelk POS live demo">
+              <div class="mockup-bar" aria-hidden="true">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="mockup-title">Purelk POS v0.1.0 — Cashier Counter</span>
+              </div>
+              <img
+                src="./assets/screens/pos-counter.png"
+                alt="Purelk POS cashier counter showing product catalog, barcode scanner status, and active order cart in LKR"
+                width="1280"
+                height="800"
+              />
+              <span class="mockup-overlay">
+                <span class="mockup-play">Launch Live Demo →</span>
+              </span>
+            </a>
+            <div class="float-badge float-badge-tl" aria-hidden="true">
+              <span class="badge-check">✓</span>
+              Zero internet lag
+            </div>
+            <div class="float-badge float-badge-br" aria-hidden="true">
+              <span class="badge-dot"></span>
+              80mm Silent Print
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capabilities Strip -->
+      <section class="metrics-section" aria-label="Key capabilities">
+        <div class="container">
+          <div class="metrics-bar">
+            <div class="metric-item">
+              <strong class="metric-val">100% Offline</strong>
+              <span>Local IndexedDB engine</span>
+            </div>
+            <div class="metric-item">
+              <strong class="metric-val">58 &amp; 80 mm</strong>
+              <span>Silent thermal receipts</span>
+            </div>
+            <div class="metric-item">
+              <strong class="metric-val">11 Modules</strong>
+              <span>Full manager back-office</span>
+            </div>
+            <div class="metric-item">
+              <strong class="metric-val">LKR &amp; USD</strong>
+              <span>Native currency formatting</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="section" id="how">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-pill">How it works</span>
+            <h2>From install to first receipt in minutes</h2>
+            <p>No complicated servers, no slow cloud setup, and no waiting on a technician to ring up your first customer.</p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-num">01</span>
+              <h3>Install Purelk POS</h3>
+              <p>Run the lightweight Windows installer on your counter PC or laptop. Your data stays safely stored right on the machine.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">02</span>
+              <h3>Set up shop &amp; stock</h3>
+              <p>Add your shop name, receipt footer, staff PINs, and thermal printer. Add products manually or import a catalog from JSON.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">03</span>
+              <h3>Start billing offline</h3>
+              <p>Open a shift with your starting cash float, scan or tap items, accept cash, card, or mobile pay, and close with counted cash.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Features -->
+      <section class="section section-alt" id="features">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-pill">Core features</span>
+            <h2>Everything a busy counter actually needs</h2>
+            <p>Built to be fast for new cashiers and thorough for store owners — without cluttering the screen.</p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="feature-card feature-wide">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="M6 8h.01M10 8h.01M6 12h12M6 16h8" />
+                </svg>
+              </div>
+              <h3>Fast Cashier Counter</h3>
+              <p>Designed for quick checkout with zero lag. Scan barcodes, filter by category, or tap items directly on screen.</p>
+              <ul class="check-list">
+                <li>Live barcode scanner &amp; SKU search</li>
+                <li>Quick cash shortcuts with instant change due</li>
+                <li>Cash, card reader &amp; mobile pay tracking</li>
+                <li>Accidental reload protection protects active carts</li>
+              </ul>
+            </article>
+
+            <article class="feature-card feature-wide">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" />
+                </svg>
+              </div>
+              <h3>Shift &amp; Cash Drawer Control</h3>
+              <p>Keep every rupee accounted for from the moment the shop opens until the register closes at night.</p>
+              <ul class="check-list">
+                <li>Opening cash float recorded per operator</li>
+                <li>Automatic expected vs. counted cash summary</li>
+                <li>Per-shift cash, card &amp; mobile breakdown</li>
+                <li>Printable end-of-shift report on close</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9V2h12v7" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+              </div>
+              <h3>Silent Thermal Printing</h3>
+              <p>Supports 58mm and 80mm USB, network, and Bluetooth receipt printers with customizable headers, logos, footers, and test print.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  <path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12" />
+                </svg>
+              </div>
+              <h3>Products &amp; Stock Control</h3>
+              <p>Manage SKUs, prices, and categories, get low-stock warnings right on the counter, log stock movements, or import via JSON.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <h3>Staff Roles &amp; PIN Security</h3>
+              <p>Separate Manager and Cashier roles with salted PBKDF2-SHA256 PIN hashing, lockout protection, and granular permissions.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="5" x2="5" y2="19" />
+                  <circle cx="6.5" cy="6.5" r="2.5" />
+                  <circle cx="17.5" cy="17.5" r="2.5" />
+                </svg>
+              </div>
+              <h3>Discounts &amp; Refunds</h3>
+              <p>Set preset discount buttons, hard cap limits, return windows, and cashier refund limits — with optional reason tracking.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18" />
+                  <path d="M7 14l4-4 4 4 5-6" />
+                </svg>
+              </div>
+              <h3>Reports &amp; CSV Export</h3>
+              <p>Review daily totals, net sales, voids, refunds, and payment methods inside Manager Mode — and export records to CSV anytime.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6M8 13h8M8 17h6" />
+                </svg>
+              </div>
+              <h3>Audit Log &amp; Shop Profile</h3>
+              <p>Every sensitive action is logged with staff ID and timestamp. Shop profile changes are versioned for clean receipt history.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Product Screens -->
+      <section class="section" id="screens">
+        <div class="container screens-container">
+          <div class="section-head">
+            <span class="section-pill">Inside the app</span>
+            <h2>See the screens your team uses every day</h2>
+            <p>Real screenshots captured directly from Purelk POS 0.1.0 — zero mockups, zero clutter.</p>
+          </div>
+
+          <div class="screen-tabs" role="tablist" aria-label="Product screens">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="counter">
+              POS Counter
+              <span class="tab-progress" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="overview">
+              Manager Overview
+              <span class="tab-progress" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="products">
+              Products &amp; Stock
+              <span class="tab-progress" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="receipt">
+              Thermal Receipt
+              <span class="tab-progress" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="showcase-panel" id="showcase-panel">
+            <div class="showcase-copy">
+              <div class="showcase-copy-top">
+                <div>
+                  <h3 id="screen-title">Clean, high-speed cashier counter</h3>
+                  <p id="screen-desc">
+                    Keep queues moving with a focused two-pane billing screen. Scan any barcode or filter by category while the cart updates live on the right.
+                  </p>
+                </div>
+                <a href="./demo.html" class="text-link">Try this in live demo →</a>
+              </div>
+              <ul class="check-list showcase-bullets" id="screen-bullets">
+                <li>Instant search by product name, SKU, or barcode</li>
+                <li>Live low-stock badges right on item cards</li>
+                <li>Per-item discounts and quick quantity adjustments</li>
+                <li>One-click lock screen without closing the shift</li>
+              </ul>
+            </div>
+
+            <div class="showcase-media-wrap">
+              <div class="showcase-media" id="showcase-media" role="button" tabindex="0" aria-label="Click to enlarge screenshot" title="Click to enlarge">
+                <div class="mockup-bar showcase-bar" aria-hidden="true">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="mockup-title" id="screen-bar-title">Purelk POS v0.1.0 — Cashier Counter</span>
+                  <span class="showcase-zoom-hint">Click to zoom ⤢</span>
+                </div>
+                <div class="showcase-img-stage">
+                  <img
+                    id="screen-img"
+                    src="./assets/screens/pos-counter.png"
+                    alt="Purelk POS Counter screenshot"
+                    width="1280"
+                    height="800"
+                  />
+                </div>
+              </div>
+
+              <button type="button" class="showcase-nav showcase-prev" id="screen-prev" aria-label="Previous screen">‹</button>
+              <button type="button" class="showcase-nav showcase-next" id="screen-next" aria-label="Next screen">›</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fullscreen Screenshot Lightbox -->
+      <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Enlarged screenshot">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close enlarged view">✕</button>
+        <img id="lightbox-img" src="" alt="" />
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+
+      <!-- Live Online Demo Callout -->
+      <section class="section section-compact" id="demo">
+        <div class="container">
+          <div class="demo-banner">
+            <div class="demo-banner-copy">
+              <span class="section-pill">Interactive online demo</span>
+              <h2>Test the real Purelk POS right in your browser</h2>
+              <p>
+                No signup, no download, and no sales call needed. We pre-loaded a sample Sri Lankan store with 20 products in LKR and a live 80mm thermal receipt preview so you can ring up a sale in seconds.
+              </p>
+              <div class="pin-row">
+                <button type="button" class="pin-pill" data-copy="123456" title="Click to copy">
+                  Manager PIN: <code>123456</code>
+                </button>
+                <button type="button" class="pin-pill" data-copy="1234" title="Click to copy">
+                  Cashier PIN: <code>1234</code>
+                </button>
+                <span class="pin-note">Data stays private in your browser.</span>
+              </div>
+            </div>
+            <div class="demo-banner-cta">
+              <a href="./demo.html" class="btn btn-primary btn-lg">
+                Launch Live Demo →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Industries -->
+      <section class="section section-alt" id="industries">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-pill">Industries</span>
+            <h2>Built for everyday retail counters</h2>
+            <p>Whether you sell fresh pastries, groceries, or spare parts, Purelk POS adapts cleanly to your catalog.</p>
+          </div>
+          <div class="industry-grid">
+            <article class="industry-card">
+              <span class="industry-num">01</span>
+              <h3>Grocery &amp; Mini-Marts</h3>
+              <p>Fast barcode billing, quick cash change, and low-stock alerts for fast-moving daily essentials.</p>
+            </article>
+            <article class="industry-card">
+              <span class="industry-num">02</span>
+              <h3>Bakeries &amp; Cafés</h3>
+              <p>Tap-friendly category tiles for pastries, bread, and drinks — with crisp 80mm counter receipts.</p>
+            </article>
+            <article class="industry-card">
+              <span class="industry-num">03</span>
+              <h3>Beverage &amp; Snack Shops</h3>
+              <p>Keep rush-hour lines moving with instant quantity updates and one-tap cash shortcuts.</p>
+            </article>
+            <article class="industry-card">
+              <span class="industry-num">04</span>
+              <h3>Pharmacies &amp; Cosmetics</h3>
+              <p>Search hundreds of SKUs quickly, track stock movements, and control cashier discount limits.</p>
+            </article>
+            <article class="industry-card">
+              <span class="industry-num">05</span>
+              <h3>Hardware &amp; Spare Parts</h3>
+              <p>Manage detailed product catalogs, apply policy-capped discounts, and issue clean return receipts.</p>
+            </article>
+            <article class="industry-card">
+              <span class="industry-num">06</span>
+              <h3>Clothing &amp; General Retail</h3>
+              <p>Customize your receipt branding, handle refunds within your return window, and monitor every shift.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section class="section" id="pricing">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-pill">Plans</span>
+            <h2>Simple options. No hidden surprises.</h2>
+            <p>Start by testing the software free online, then pick the setup that fits your shop.</p>
+          </div>
+          <div class="pricing-grid">
+            <article class="price-card">
+              <div class="price-head">
+                <h3>Online Demo</h3>
+                <div class="price-val">Free</div>
+                <p>Explore the full interface before deciding.</p>
+              </div>
+              <ul class="check-list">
+                <li>Real Purelk POS v0.1.0 in your browser</li>
+                <li>Pre-loaded sample LKR catalog</li>
+                <li>Manager &amp; Cashier PIN access</li>
+                <li>Live 80mm receipt preview modal</li>
+                <li>Reset demo data anytime</li>
+              </ul>
+              <a href="./demo.html" class="btn btn-outline btn-block">Try Live Demo</a>
+            </article>
+
+            <article class="price-card price-featured">
+              <span class="popular-badge">Most Popular</span>
+              <div class="price-head">
+                <h3>POS Software</h3>
+                <div class="price-val">One-Time</div>
+                <p>For shops using their own Windows PC or laptop.</p>
+              </div>
+              <ul class="check-list">
+                <li>Windows 64-bit desktop app (v0.1.0)</li>
+                <li>100% offline — no internet dependency</li>
+                <li>Silent 58mm &amp; 80mm thermal printing</li>
+                <li>All 11 manager &amp; reporting modules</li>
+                <li>Shop branding &amp; remote setup help</li>
+              </ul>
+              <a
+                href="/#contact"
+                class="btn btn-primary btn-block"
+              >
+                Request Pricing <span class="btn-arrow">↗</span>
+              </a>
+            </article>
+
+            <article class="price-card">
+              <div class="price-head">
+                <h3>Complete Counter</h3>
+                <div class="price-val">Custom</div>
+                <p>Software paired with tested counter hardware.</p>
+              </div>
+              <ul class="check-list">
+                <li>Everything in POS Software</li>
+                <li>Optional 80mm thermal receipt printer</li>
+                <li>Optional barcode scanner &amp; cash drawer</li>
+                <li>Initial product catalog import support</li>
+                <li>Staff walkthrough &amp; local support</li>
+              </ul>
+              <a
+                href="/#contact"
+                class="btn btn-outline btn-block"
+              >
+                Get a Quote ↗
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section-alt" id="faq">
+        <div class="container faq-container">
+          <div class="section-head">
+            <span class="section-pill">FAQ</span>
+            <h2>Common questions</h2>
+            <p>Quick answers about how Purelk POS works on your counter.</p>
+          </div>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Does Purelk POS work without an internet connection?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>Yes. Purelk POS is built offline-first using local IndexedDB storage. All billing, shifts, inventory, refunds, and receipt printing work reliably with zero internet connection.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Which receipt printers are supported?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>Any 58mm or 80mm thermal receipt printer installed in Windows (USB, network, or Bluetooth). On the Windows desktop app, you can enable silent printing so receipts print instantly without a popup dialog.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Does it support Sri Lankan Rupees (LKR)?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>Yes. Purelk POS supports both LKR and USD natively, including proper currency formatting on the cashier screen, manager reports, and printed thermal receipts.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>How do staff PINs and permissions work?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>Managers sign in with a 6-digit PIN and cashiers use a 4–6 digit PIN. All PINs are stored hashed (PBKDF2-SHA256) with failed-attempt lockout. You can individually enable or cap item discounts, bill discounts, and refunds for each cashier.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Can I export reports or import my product list?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>Yes. Inside Manager Mode you can export sales reports to CSV and import your product catalog from JSON, as well as load sample test products when setting up a new counter.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>How can I test Purelk POS before installing it?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>Click "Try Live Demo" anywhere on this page to launch the real Purelk POS v0.1.0 directly in your browser. Use Manager PIN 123456 or Cashier PIN 1234 — everything stays local to your browser and can be reset anytime.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download & Contact -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="contact-card">
+            <div class="contact-copy">
+              <span class="section-pill">Get started</span>
+              <h2>Ready to try Purelk POS on your counter?</h2>
+              <p>
+                Download the Windows installer, send us a quick WhatsApp inquiry right here, or visit our main site at <strong>purelk.com</strong> for pricing and guided setup.
+              </p>
+
+              <div class="download-box">
+                <div>
+                  <strong>Purelk POS Setup 0.1.0</strong>
+                  <span>Windows 10 / 11 · 64-bit installer (~124 MB)</span>
+                </div>
+                <a href="/#contact" class="btn btn-primary btn-sm" id="download-btn">
+                  Request .exe <span class="btn-arrow">↗</span>
+                </a>
+              </div>
+
+              <div class="contact-buttons">
+                <a href="#" class="btn btn-outline" id="whatsapp-link" target="_blank" rel="noopener noreferrer">
+                  Chat on WhatsApp
+                </a>
+                <a href="#" class="btn btn-outline" id="phone-link">
+                  <span id="phone-label">+94 77 157 0310</span>
+                </a>
+                <a
+                  href="/#contact"
+                  class="btn btn-outline"
+                >
+                  Contact on purelk.com ↗
+                </a>
+              </div>
+
+              <div class="contact-main-links">
+                <a href="/">
+                  <span>Visit our main website (purelk.com)</span>
+                  <span class="link-arrow">↗</span>
+                </a>
+              </div>
+
+              <div class="social-row" aria-label="Follow PURE.LK on social media">
+                <span class="social-label">Follow us</span>
+                <div class="social-links">
+                  <a href="https://www.tiktok.com/@pure.lk" class="social-btn" data-social="tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z"/></svg>
+                    <span>TikTok</span>
+                  </a>
+                  <a href="https://www.instagram.com/100pure.lk" class="social-btn" data-social="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    <span>Instagram</span>
+                  </a>
+                  <a href="https://facebook.com/purelk" class="social-btn" data-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                    <span>Facebook</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-head">
+                <h3>Quick WhatsApp Inquiry</h3>
+                <p>Fill in your details and we’ll open a pre-filled WhatsApp message to our team.</p>
+              </div>
+              <div class="field">
+                <label for="f-name">Your name *</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Kasun Perera" required />
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone / WhatsApp *</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 077 123 4567" required />
+              </div>
+              <div class="field">
+                <label for="f-type">Business type</label>
+                <select id="f-type" name="type">
+                  <option value="Grocery / Mini-Mart">Grocery / Mini-Mart</option>
+                  <option value="Bakery / Café">Bakery / Café</option>
+                  <option value="Pharmacy / Cosmetics">Pharmacy / Cosmetics</option>
+                  <option value="Hardware / Spare Parts">Hardware / Spare Parts</option>
+                  <option value="Clothing / General Retail">Clothing / General Retail</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-msg">Message (optional)</label>
+                <textarea id="f-msg" name="message" rows="3" placeholder="Tell us how many counters you have or what you'd like to ask..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block btn-lg">
+                Send Inquiry via WhatsApp <span class="btn-arrow">→</span>
+              </button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="./index.html" class="brand" aria-label="PURE.LK POS Home">
+            <img class="brand-logo logo-dark" src="./assets/purelk-wordmark-dark.png" alt="PURE.LK" height="24" />
+            <img class="brand-logo logo-light" src="./assets/purelk-wordmark-light.png" alt="PURE.LK" height="24" />
+            <span class="brand-pos-tag">POS</span>
+          </a>
+          <p>Simple, offline-first point of sale software built for fast, reliable everyday retail.</p>
+          <div class="footer-socials" aria-label="PURE.LK social media">
+            <a href="https://www.tiktok.com/@pure.lk" class="social-icon" data-social="tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/100pure.lk" class="social-icon" data-social="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://facebook.com/purelk" class="social-icon" data-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#screens">Screens</a></li>
+            <li><a href="./demo.html">Live Demo</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="#industries">Grocery &amp; Mini-Marts</a></li>
+            <li><a href="#industries">Bakeries &amp; Cafés</a></li>
+            <li><a href="#industries">Pharmacies</a></li>
+            <li><a href="#industries">Hardware &amp; Retail</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Download v0.1.0</a></li>
+            <li><a href="/#contact">Contact Us ↗</a></li>
+            <li><a href="/">purelk.com ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="year"></span> PURE.LK POS. All rights reserved.</span>
+        <span>Version 0.1.0 · Offline-First Desktop &amp; Web</span>
+      </div>
+    </footer>
+
+    <!-- Floating Contact & WhatsApp Stack -->
+    <div class="fab-stack">
+      <a href="#" class="fab-whatsapp" id="fab-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.14.17-.31.38-.44.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.37z" />
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+      <a
+        href="/#contact"
+        class="fab-contact"
+        id="fab-contact"
+        aria-label="Contact us on purelk.com"
+      >
+        <span>Contact Us</span>
+        <span class="fab-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script defer src="./app.js"></script>
+  </body>
+</html>
