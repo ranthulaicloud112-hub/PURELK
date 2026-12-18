@@ -83,7 +83,7 @@ const seoFields = [
 ];
 
 const socialFields = [
-  ['instagram', 'Instagram URL', 'https://instagram.com/purelk'],
+  ['instagram', 'Instagram URL', 'https://www.instagram.com/100pure.lk'],
   ['facebook', 'Facebook URL', 'https://facebook.com/purelk'],
   ['linkedin', 'LinkedIn URL', 'https://linkedin.com/company/purelk'],
   ['tiktok', 'TikTok URL', 'https://tiktok.com/@purelk'],

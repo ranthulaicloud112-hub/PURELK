@@ -27,7 +27,7 @@ export const defaultSettings: SiteSettings = {
   seoDescription:
     'A new-generation Sri Lankan creative agency building ideas, stories and experiences that move people.',
   seoKeywords: 'creative agency sri lanka, marketing, branding, video production',
-  instagram: 'https://instagram.com',
+  instagram: 'https://www.instagram.com/100pure.lk',
   facebook: 'https://facebook.com',
   linkedin: 'https://linkedin.com',
   tiktok: 'https://tiktok.com',
