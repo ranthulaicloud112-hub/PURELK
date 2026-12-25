@@ -1802,6 +1802,17 @@ html.has-js .mobile-menu.is-open {
   }
 }
 
+/* Six nav links need more room: switch to the menu button earlier */
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 600px) {
   .container {
     padding: 0 18px;

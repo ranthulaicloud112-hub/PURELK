@@ -6,9 +6,9 @@
 const SITE_CONFIG = {
   mainSiteUrl: '/',
   contactUrl: '/#contact',
-  phoneDisplay: '+94 77 157 0310',
-  phoneHref: 'tel:+94771570310',
-  whatsappNumber: '94771570310', // Digits only, country code first (pulled from purelk.com)
+  phoneDisplay: '+94 78 100 9364',
+  phoneHref: 'tel:+94781009364',
+  whatsappNumber: '94781009364', // Digits only, country code first (pulled from purelk.com)
   socials: {
     tiktok: 'https://www.tiktok.com/@pure.lk',
     instagram: 'https://www.instagram.com/100pure.lk',
